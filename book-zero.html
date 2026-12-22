@@ -4,32 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>弹丸论破 Zero · 图文解说 | 灰烬书房</title>
+<link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="styles.css">
+<script defer src="library.js"></script>
 </head>
-<body>
-
+<body class="reader">
 <header class="site-header">
   <div class="wrap">
-    <div class="brand">
-      <div class="seal">烬</div>
-      <div>
-        <h1>灰烬书房</h1>
-        <small>MYSTERY LIBRARY · 图文解说馆</small>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="index.html">书目</a>
-      <a href="book-zero.html" class="active">在架新书</a>
-      <a href="index.html#about">关于</a>
+    <a class="brand" href="index.html">
+      <img src="assets/mark.svg" width="44" height="44" alt="">
+      <div><h1>灰烬书房</h1><small>MYSTERY LIBRARY</small></div>
+    </a>
+    <nav aria-label="主导航">
+      <a href="index.html#shelf"><svg class="icon shelf" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h4V4zM10 4v16h4V4zM16 6l4 14 3-1-4-14zM3 8h4m3 8h4"/></svg>馆藏书架</a>
+      <button type="button" id="random" hidden><svg class="icon dice" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h.1M17 7h.1M12 12h.1M7 17h.1M17 17h.1" stroke-width="3"/></svg>随机探案</button>
+      <a id="saved" href="index.html#saved-books" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg>我的书签</a>
+      <a href="index.html#about"><svg class="icon info" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5h-1m0 5h2m-1-9v.3"/></svg>关于书房</a>
     </nav>
+    <button type="button" hidden id="theme" aria-label="夜间模式" title="夜间模式" aria-pressed="false"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
   </div>
 </header>
+
 
 <div class="wrap">
   <div class="book-layout">
 
-    <aside class="toc">
-      <h4>目 录</h4>
+    <aside class="toc" id="toc">
+      <a class="back" href="index.html#shelf"><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>返回书架</a>
+      <h4>章节目录</h4>
       <a href="#s1"><span class="num">01</span>作品档案</a>
       <a href="#s2"><span class="num">02</span>写在绝望之前</a>
       <a href="#s3"><span class="num">03</span>登场人物</a>
@@ -41,6 +43,7 @@
     </aside>
 
     <main>
+      <div class="filebar"><span class="serial">Nº 006</span> <span>馆藏档案</span><button class="bookmark" data-book="book-zero.html" aria-label="收藏《弹丸论破 Zero》" aria-pressed="false" title="添加书签" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg></button></div>
       <div class="book-hero">
         <div class="cover">
           <img src="assets/cover-zero.webp" alt="《弹丸论破 Zero》馆藏书封">
@@ -153,7 +156,8 @@
           <h3><span class="no">05</span>真相</h3>
           <div class="rule"></div>
           <details class="spoiler">
-            <summary>⚠ 点开查看剧透：这本书的三层真相</summary>
+            <summary><svg class="icon lock" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>展开封存内容（含剧透）</summary>
+            <h4>这本书的三层真相</h4>
             <div class="inner">
               <p>
                 <b>第一层：谁在说话。</b>「我」是音无凉子——一个记忆有障碍的女孩。她靠笔记活着，
@@ -184,7 +188,8 @@
           <h3><span class="no">06</span>诡计解剖</h3>
           <div class="rule"></div>
           <details class="spoiler">
-            <summary>⚠ 点开查看剧透：这本书用了哪几手</summary>
+            <summary><svg class="icon lock" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>展开封存内容（含剧透）</summary>
+            <h4>这本书用了哪几手</h4>
             <div class="inner">
               <p><b>一、叙述性诡计。</b>第一人称的「我」从头到尾没撒谎，可她的记忆是坏的。读者跟着她走，自然把「音无凉子」当成一个普通女孩，直到有人替她说出她是谁。</p>
               <p><b>二、变装与双胞胎。</b>盾子和战刃是姐妹。一个在明处演，一个在暗处看，中间还隔着「谁是谁」的误会。书里那句「再怎么说是姐妹你们也是两个人」，是给读者的提示。</p>
@@ -238,6 +243,8 @@
     <p>灰烬书房 · 图文解说馆 · 仅供学习交流</p>
   </div>
 </footer>
+<a href="#toc" class="to-toc" aria-label="章节目录"><svg class="icon list" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h1m4 0h12M4 12h1m4 0h12M4 19h1m4 0h12"/></svg>目录</a>
 
+<div id="notice" role="status"></div>
 </body>
 </html>
