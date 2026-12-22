@@ -1,193 +1,189 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>灰烬书房 · 推理名著图文解说馆</title>
+<link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="styles.css">
+<script defer src="library.js"></script>
 </head>
-<body>
-
+<body class="home">
 <header class="site-header">
   <div class="wrap">
-    <div class="brand">
-      <div class="seal">烬</div>
-      <div>
-        <h1>灰烬书房</h1>
-        <small>MYSTERY LIBRARY · 图文解说馆</small>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="index.html" class="active">书目</a>
-      <a href="book-kaoku.html">在架新书</a>
-      <a href="#about">关于</a>
+    <a class="brand" href="index.html">
+      <img src="assets/mark.svg" width="44" height="44" alt="">
+      <div><h1>灰烬书房</h1><small>MYSTERY LIBRARY</small></div>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#shelf" aria-current="page"><svg class="icon shelf" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h4V4zM10 4v16h4V4zM16 6l4 14 3-1-4-14zM3 8h4m3 8h4"/></svg>馆藏书架</a>
+      <button type="button" id="random" hidden><svg class="icon dice" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h.1M17 7h.1M12 12h.1M7 17h.1M17 17h.1" stroke-width="3"/></svg>随机探案</button>
+      <a id="saved" href="#saved-books" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg>我的书签</a>
+      <a href="#about"><svg class="icon info" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5h-1m0 5h2m-1-9v.3"/></svg>关于书房</a>
     </nav>
+    <button type="button" hidden id="theme" aria-label="夜间模式" title="夜间模式" aria-pressed="false"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">A LIBRARY FOR READERS WHO LOVE TO BE SPOILED</p>
-    <h2>把一本推理名著，<br><em>拆开</em>讲给你听。</h2>
-    <p>
-      这里不是书评站，而是一座「解说图书馆」：每本书都被拆成舞台、人物、案件、诡计与真相，
-      配图、配时间线、配关系网。适合读完之后来对答案，也适合想先被剧透再决定要不要读的人。
-    </p>
-    <div class="meta">
-      <div><b>7 本</b>在架</div>
-      <div><b>本格 · 民俗 · 叙述诡计</b>馆藏方向</div>
-      <div><b>剧透分区</b>阅读提示</div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">HONKAKU MYSTERY ARCHIVE</div>
+      <h2>推理名著解说馆<span class="seal">本格</span></h2>
+      <p>循着人物关系、时间线与伏笔，重返每一处案发现场。</p>
+      <label class="searchbox" hidden>
+        <svg class="icon search" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="search" aria-label="搜索书名、作者或线索" placeholder="搜索书名、作者或线索…" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="shelf">
-  <div class="wrap">
-    <div class="section-title">
-      <h3>馆藏书架</h3>
-      <span>COLLECTION</span>
+  <section id="shelf" class="wrap">
+    <div class="tools">
+      <h2><svg class="icon shelf" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h4V4zM10 4v16h4V4zM16 6l4 14 3-1-4-14zM3 8h4m3 8h4"/></svg><span id="heading">馆藏书架</span><small id="count" aria-live="polite">共 8 本</small></h2>
+      <div class="filters" role="group" aria-label="题材" hidden>
+        <button aria-pressed="true">全部</button>
+        <button aria-pressed="false">本格</button>
+        <button aria-pressed="false">民俗</button>
+        <button aria-pressed="false">建筑</button>
+        <button aria-pressed="false">日常</button>
+        <button aria-pressed="false">叙述诡计</button>
+      </div>
+      <div class="views" role="group" aria-label="书架视图" hidden>
+        <button aria-pressed="true" title="网格视图" aria-label="网格视图"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+        <button aria-pressed="false" title="列表视图" aria-label="列表视图"><svg class="icon list" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h1m4 0h12M4 12h1m4 0h12M4 19h1m4 0h12"/></svg></button>
+      </div>
     </div>
-
     <div class="book-grid">
-      <article class="book-card">
-        <span class="status">在架</span>
-        <div class="cover-wrap">
-          <img src="assets/cover-shouwu.jpg" alt="《如首无作祟之物》封面">
+      <article class="book-card" data-category="本格 民俗 叙述诡计" data-keywords="无头传说 双子 媛首村">
+        <div class="plate">
+          <span class="serial">Nº 001</span>
+          <div class="volume"><img src="assets/cover-shouwu.jpg" alt="《如首无作祟之物》封面"></div>
         </div>
-        <div class="body">
-          <h4>如首无作祟之物</h4>
+        <button class="bookmark" data-book="book-shouwu.html" aria-label="收藏《如首无作祟之物》" aria-pressed="false" title="添加书签" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg></button>
+        <div class="caption">
+          <h3><a href="book-shouwu.html">如首无作祟之物<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></h3>
           <div class="author">三津田信三 · 刀城言耶系列</div>
-          <p>
-            战时的媛首村，秘守一族的双胞胎、无头女鬼的传说、接连被斩首的死者——
+          <span class="tag">民俗恐怖</span>
+          <p>战时的媛首村，秘守一族的双胞胎、无头女鬼的传说、接连被斩首的死者——
             以及一个「只要发现一个事实，所有谜团都会解开」的承诺。三重解答、两层真相，
-            本格推理的教科书级结构。
-          </p>
-          <a class="enter" href="book-shouwu.html">进入解说 →</a>
+            本格推理的教科书级结构。</p>
         </div>
       </article>
-
-      <article class="book-card">
-        <span class="status">在架</span>
-        <div class="cover-wrap">
-          <img src="assets/cover-clock.png" alt="《钟表馆事件》封面">
+      <article class="book-card" data-category="本格 建筑" data-keywords="孤馆 新本格 钟楼">
+        <div class="plate">
+          <span class="serial">Nº 002</span>
+          <div class="volume"><img src="assets/cover-clock.png" alt="《钟表馆事件》封面"></div>
         </div>
-        <div class="body">
-          <h4>钟表馆事件</h4>
+        <button class="bookmark" data-book="book-clock.html" aria-label="收藏《钟表馆事件》" aria-pressed="false" title="添加书签" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg></button>
+        <div class="caption">
+          <h3><a href="book-clock.html">钟表馆事件<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></h3>
           <div class="author">绫辻行人 · 馆系列 第五作</div>
-          <p>
-            镰仓深山里一座会骗人的馆：上百个钟表指向同一时刻，馆外钟塔却没有指针。
-            十年前的死亡、三天通灵会与连续杀人——时间，就是这本书的凶器。
-          </p>
-          <a class="enter" href="book-clock.html">进入解说 →</a>
+          <span class="tag">时间诡计</span>
+          <p>镰仓深山里一座会骗人的馆：上百个钟表指向同一时刻，馆外钟塔却没有指针。
+            十年前的死亡、三天通灵会与连续杀人——时间，就是这本书的凶器。</p>
         </div>
       </article>
-
-      <article class="book-card">
-        <span class="status">在架</span>
-        <div class="cover-wrap">
-          <img src="assets/cover-ssu.jpg" alt="《如水魑沉没之物》封面">
+      <article class="book-card" data-category="本格 民俗" data-keywords="祈雨仪式 湖上">
+        <div class="plate">
+          <span class="serial">Nº 003</span>
+          <div class="volume"><img src="assets/cover-ssu.jpg" alt="《如水魑沉没之物》封面"></div>
         </div>
-        <div class="body">
-          <h4>如水魑沉没之物</h4>
+        <button class="bookmark" data-book="book-ssu.html" aria-label="收藏《如水魑沉没之物》" aria-pressed="false" title="添加书签" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg></button>
+        <div class="caption">
+          <h3><a href="book-ssu.html">如水魑沉没之物<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></h3>
           <div class="author">三津田信三 · 刀城言耶系列</div>
-          <p>
-            奈良深山的波美之地，四座村子守着水魑大人的祈雨仪式。神男死在沈深湖上，
-            宫司们接连倒下——原来这场仪式，从一开始就要献上活人。
-          </p>
-          <a class="enter" href="book-ssu.html">进入解说 →</a>
+          <span class="tag">民俗推理</span>
+          <p>奈良深山的波美之地，四座村子守着水魑大人的祈雨仪式。神男死在沈深湖上，
+            宫司们接连倒下——原来这场仪式，从一开始就要献上活人。</p>
         </div>
       </article>
-
-      <article class="book-card">
-        <span class="status">在架</span>
-        <div class="cover-wrap">
-          <img src="assets/cover-kaoku.png" alt="《怪屋谜案》封面">
+      <article class="book-card" data-category="建筑" data-keywords="无窗房间 无窗儿童房 户型图 暗室">
+        <div class="plate">
+          <span class="serial">Nº 004</span>
+          <div class="volume"><img src="assets/cover-kaoku.png" alt="《怪屋谜案》封面"></div>
         </div>
-        <div class="body">
-          <h4>怪屋谜案</h4>
+        <button class="bookmark" data-book="book-kaoku.html" aria-label="收藏《怪屋谜案》" aria-pressed="false" title="添加书签" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg></button>
+        <div class="caption">
+          <h3><a href="book-kaoku.html">怪屋谜案<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></h3>
           <div class="author">雨穴 · 平面图推理</div>
-          <p>
-            朋友的婚房，户型图上有一间没有窗户的儿童房，还有一块进不去的神秘空间。
-            建筑师只看了一眼图就说：这房子是为了杀人建的。
-          </p>
-          <a class="enter" href="book-kaoku.html">进入解说 →</a>
+          <span class="tag">平面图推理</span>
+          <p>朋友的婚房，户型图上有一间没有窗户的儿童房，还有一块进不去的神秘空间。
+            建筑师只看了一眼图就说：这房子是为了杀人建的。</p>
         </div>
       </article>
-
-      <article class="book-card">
-        <span class="status">在架</span>
-        <div class="cover-wrap">
-          <img src="assets/cover-cafe.webp" alt="《咖啡馆推理事件簿》封面">
+      <article class="book-card" data-category="日常" data-keywords="咖啡厅 京都">
+        <div class="plate">
+          <span class="serial">Nº 005</span>
+          <div class="volume"><img src="assets/cover-cafe.webp" alt="《咖啡馆推理事件簿》封面"></div>
         </div>
-        <div class="body">
-          <h4>咖啡馆推理事件簿</h4>
+        <button class="bookmark" data-book="book-cafe.html" aria-label="收藏《咖啡馆推理事件簿》" aria-pressed="false" title="添加书签" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg></button>
+        <div class="caption">
+          <h3><a href="book-cafe.html">咖啡馆推理事件簿<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></h3>
           <div class="author">冈崎琢磨 · 全八卷</div>
-          <p>
-            京都巷子里的「塔列兰」咖啡店，客人说一件心事，店员磨着豆把真相拆开。
-            一杯咖啡的时间里，看她怎么在杯底看见人心。
-          </p>
-          <a class="enter" href="book-cafe.html">进入解说 →</a>
+          <span class="tag">日常推理</span>
+          <p>京都巷子里的「塔列兰」咖啡店，客人说一件心事，店员磨着豆把真相拆开。
+            一杯咖啡的时间里，看她怎么在杯底看见人心。</p>
         </div>
       </article>
-
-      <article class="book-card">
-        <span class="status">在架</span>
-        <div class="cover-wrap">
-          <img src="assets/cover-zero.webp" alt="《弹丸论破 Zero》封面">
+      <article class="book-card" data-category="叙述诡计" data-keywords="记忆 失忆 校园">
+        <div class="plate">
+          <span class="serial">Nº 006</span>
+          <div class="volume"><img src="assets/cover-zero.webp" alt="《弹丸论破 Zero》封面"></div>
         </div>
-        <div class="body">
-          <h4>弹丸论破 Zero</h4>
+        <button class="bookmark" data-book="book-zero.html" aria-label="收藏《弹丸论破 Zero》" aria-pressed="false" title="添加书签" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg></button>
+        <div class="caption">
+          <h3><a href="book-zero.html">弹丸论破 Zero<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></h3>
           <div class="author">小高和刚 · 上下卷</div>
-          <p>
-            一个每周都会忘记自己是谁的女孩，靠一本笔记活着。研究所里嘴很毒的医生守着她，
-            而远处有人为这一切顺利发生，高兴得直跺脚。
-          </p>
-          <a class="enter" href="book-zero.html">进入解说 →</a>
+          <span class="tag">叙述诡计</span>
+          <p>一个每周都会忘记自己是谁的女孩，靠一本笔记活着。研究所里嘴很毒的医生守着她，
+            而远处有人为这一切顺利发生，高兴得直跺脚。</p>
         </div>
       </article>
-
-      <article class="book-card">
-        <span class="status">在架</span>
-        <div class="cover-wrap">
-          <img src="assets/cover-kirigiri.webp" alt="《弹丸论破 雾切》封面">
+      <article class="book-card" data-category="本格" data-keywords="侦探图书馆 DSC 校园">
+        <div class="plate">
+          <span class="serial">Nº 007</span>
+          <div class="volume"><img src="assets/cover-kirigiri.webp" alt="《弹丸论破 雾切》封面"></div>
         </div>
-        <div class="body">
-          <h4>弹丸论破 雾切</h4>
+        <button class="bookmark" data-book="book-kirigiri.html" aria-label="收藏《弹丸论破 雾切》" aria-pressed="false" title="添加书签" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg></button>
+        <div class="caption">
+          <h3><a href="book-kirigiri.html">弹丸论破 雾切<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></h3>
           <div class="author">北山猛邦 · 全七卷</div>
-          <p>
-            一个初中生侦探，和一个留级生侦探住在一起。她管她叫「雾切妹妹」，
-            她管她叫「结姐姐大人」。天才还没长大之前，两个人一起破案。
-          </p>
-          <a class="enter" href="book-kirigiri.html">进入解说 →</a>
+          <span class="tag">本格推理</span>
+          <p>一个初中生侦探，和一个留级生侦探住在一起。她管她叫「雾切妹妹」，
+            她管她叫「结姐姐大人」。天才还没长大之前，两个人一起破案。</p>
+        </div>
+      </article>
+      <article class="book-card" data-category="本格 民俗" data-keywords="山魔 六地藏 刀城言耶 奥户 锻炭家 童谣">
+        <div class="plate">
+          <span class="serial">Nº 008</span>
+          <div class="volume"><img src="assets/cover-shanmo.png" alt="《山魔·嗤笑之物》封面"></div>
+        </div>
+        <button class="bookmark" data-book="book-shanmo.html" aria-label="收藏《山魔·嗤笑之物》" aria-pressed="false" title="添加书签" hidden><svg class="icon save" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4-7 4z"/></svg></button>
+        <div class="caption">
+          <h3><a href="book-shanmo.html">山魔·嗤笑之物<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></h3>
+          <div class="author">三津田信三 · 刀城言耶系列</div>
+          <span class="tag">民俗恐怖</span>
+          <p>奥户村供着六尊地藏菩萨，也有一首唱到末尾就让人发凉的童谣。去年秋天，乡木家的靖美误入乎山，
+            在一间亮着炉火的屋里过了一夜——第二天早饭摆好了，一家人却都不见了。</p>
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="shelf" id="about" style="padding-top:30px">
-  <div class="wrap">
-    <div class="section-title">
-      <h3>关于这座书房</h3>
-      <span>ABOUT</span>
+    <div class="empty" hidden>
+      <h3></h3>
+      <button>查看全部馆藏</button>
     </div>
-    <div class="tip">
-      <b>阅读方式：</b>每本书的解说都分成「不剧透」「剧透」两部分。案件梳理与人物关系可以放心看；
-      真相与诡计解析放在折叠区里，点开之前请确认你不介意被剧透。
-    </div>
-    <p style="font-size:14px;color:var(--ink-soft);max-width:70ch">
-      本馆内容以原作小说为基础整理，参考了出版社解说、榜单资料与公开书评；
-      每页末尾都列出资料来源。解说是二次创作，不是原文摘录——想看完整故事，还是请支持正版。
-    </p>
-  </div>
-</section>
-
+  </section>
+  <section class="wrap about" id="about">
+    <h2>关于书房</h2>
+    <p>灰烬书房是一座推理名著图文解说馆。你可以从舞台、人物和案件开始，顺着时间线与关系图，试着给出自己的解答。准备好对答案时，再展开标有「剧透」的封存内容。</p>
+    <p>本馆根据原作小说、出版社解说、榜单资料与公开书评整理，参考资料列在各篇末尾。解说为二次创作，完整故事请读正版原著。</p>
+  </section>
+</main>
 <footer class="site-footer">
-  <div class="wrap">
-    <span>灰烬书房 · 推理名著图文解说馆</span>
-    <span>已上架：如首无作祟之物 · 钟表馆事件 · 如水魑沉没之物 · 怪屋谜案 · 咖啡馆推理事件簿 · 弹丸论破 Zero · 弹丸论破 雾切</span>
-  </div>
+  <div class="wrap"><span>灰烬书房 · 推理名著图文解说馆</span><a href="#shelf">返回书架 ↑</a></div>
 </footer>
-
+<div id="notice" role="status"></div>
 </body>
 </html>
